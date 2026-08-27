@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0d2942">
+<meta name="description" content="AccessPoint — accessible campus navigation for Sreenidhi University">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="assets/sreenidhi-logo.png">
+<title>AccessPoint | Sreenidhi University</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="toast" class="toast" role="status"></div>
+<header class="appbar">
+  <button class="brandBtn" onclick="go('home')" aria-label="Go to home">
+    <img src="assets/sreenidhi-logo.png" alt="Sreenidhi University logo">
+    <span><b>AccessPoint</b><small>Sreenidhi University</small></span>
+  </button>
+  <div class="topActions">
+    <button class="round" onclick="toggleContrast()" title="High contrast">◐</button>
+    <button class="round" onclick="openSheet('help')" title="Help">?</button>
+  </div>
+</header>
+
+<main>
+<section id="home" class="screen active">
+  <div class="homeHero">
+    <div class="heroLogo"><img src="assets/sreenidhi-logo.png" alt=""></div>
+    <span class="tag">TEAM 7 • CAMPUS ACCESSIBILITY</span>
+    <h1>Make the next<br><em>accessible step</em> obvious.</h1>
+    <p>Clear campus navigation for mobility, vision, hearing and information-access needs.</p>
+    <div class="homeActions">
+      <button class="btn primary" onclick="go('navigate')">🧭 Find a route</button>
+      <button class="btn ghost" onclick="go('facilities')">♿ Explore access</button>
+    </div>
+  </div>
+  <div class="quickGrid">
+    <button onclick="go('navigate')"><span>🧭</span><b>Navigate</b><small>Step-free routes</small></button>
+    <button onclick="go('facilities')"><span>♿</span><b>Facilities</b><small>Ramps, lifts, toilets</small></button>
+    <button onclick="go('barriers')"><span>🚧</span><b>Report barrier</b><small>Help improve access</small></button>
+    <button onclick="go('feedback')"><span>💬</span><b>Feedback</b><small>Tell us what worked</small></button>
+  </div>
+  <div class="notice"><span>✓</span><div><b>Designed around the decision point</b><small>Destination → direction → accessibility cue → confirmation</small></div></div>
+</section>
+
+<section id="navigate" class="screen">
+  <div class="sectionTitle"><span class="tag">01 • NAVIGATE</span><h2>Find your accessible route</h2><p>Choose where you are and where you want to go.</p></div>
+  <div class="routeCard">
+    <label>Starting point<select id="start"><option>Main Gate</option><option>Hostel</option><option>Parking</option><option>Academic Block</option></select></label>
+    <label>Destination<select id="destination"><option>Library</option><option>Science Block</option><option>Auditorium</option><option>Canteen</option></select></label>
+    <div class="needs"><b>Route preferences</b>
+      <label><input type="checkbox" id="stepfree" checked> ♿ Step-free / no-stairs</label>
+      <label><input type="checkbox" id="visual" checked> ◉ High-clarity visual cues</label>
+      <label><input type="checkbox" id="audio"> 🔇 Don't depend on audio</label>
+    </div>
+    <button class="btn primary full" onclick="calculateRoute()">Show accessible route →</button>
+  </div>
+  <div class="mapCard">
+    <div class="mapTop"><b>Campus route map</b><span class="live">● Prototype map</span></div>
+    <img src="assets/campus-route-map.png" alt="Sreenidhi University campus route map from the project presentation">
+  </div>
+  <div id="routeResult" class="result"><b>Ready</b><p>Select a destination to generate the demonstration route.</p></div>
+</section>
+
+<section id="facilities" class="screen">
+  <div class="sectionTitle"><span class="tag">02 • ACCESS</span><h2>Accessibility facilities</h2><p>Find the features that make a campus journey more usable.</p></div>
+  <div class="facilityGrid">
+    <button onclick="info('Step-free access','Choose routes with ramps and accessible entrances. Keep the route clear and verify slope/door conditions during the campus audit.','♿')"><span>♿</span><b>Step-free access</b><small>Ramps & entrances</small></button>
+    <button onclick="info('Lifts','Find lifts for multi-storey buildings and include them in accessible route planning.','🛗')"><span>🛗</span><b>Lifts</b><small>Vertical access</small></button>
+    <button onclick="info('Accessible toilets','Locate accessible restrooms near the selected route.','🚻')"><span>🚻</span><b>Accessible toilets</b><small>Facilities</small></button>
+    <button onclick="info('Accessible parking','Identify accessible parking close to step-free entrances.','🅿️')"><span>🅿️</span><b>Accessible parking</b><small>Arrival access</small></button>
+    <button onclick="info('Visual guidance','Use high contrast, short messages, familiar icons, arrows and consistent destination names.','◉')"><span>◉</span><b>Visual guidance</b><small>Clear information</small></button>
+    <button onclick="info('Tactile / Braille','Where appropriate, physical signs can include tactile and Braille information.','⠿')"><span>⠿</span><b>Tactile / Braille</b><small>Multimodal access</small></button>
+  </div>
+  <div class="infoBanner"><b>Accessibility has multiple dimensions.</b><span>Mobility • Vision • Hearing • Language / information</span></div>
+</section>
+
+<section id="barriers" class="screen">
+  <div class="sectionTitle"><span class="tag">03 • REPORT</span><h2>Report an accessibility barrier</h2><p>Help the campus team find missing, damaged or misleading information.</p></div>
+  <div class="formCard">
+    <label>Location<input id="barrierLocation" placeholder="e.g. Science Block entrance"></label>
+    <label>Issue<select id="barrierType"><option>Blocked ramp / pathway</option><option>Missing or confusing sign</option><option>Lift unavailable</option><option>Accessible facility issue</option><option>Other</option></select></label>
+    <label>What did you notice?<textarea id="barrierDetails" rows="4" placeholder="Describe what needs attention..."></textarea></label>
+    <label class="check"><input type="checkbox" id="urgent"> Urgent access problem</label>
+    <button class="btn primary full" onclick="submitBarrier()">Submit report</button>
+  </div>
+  <div class="privacy"><b>Prototype note:</b> This demo stores the report only on this device. A public deployment should connect verified reports to a campus accessibility team.</div>
+</section>
+
+<section id="feedback" class="screen">
+  <div class="sectionTitle"><span class="tag">04 • FEEDBACK</span><h2>Was your route clear?</h2><p>Use the same task before and after testing to measure improvement.</p></div>
+  <div class="feedbackCard">
+    <b>Rate route clarity</b>
+    <div class="stars" id="stars"><button onclick="rate(1)">1</button><button onclick="rate(2)">2</button><button onclick="rate(3)">3</button><button onclick="rate(4)">4</button><button onclick="rate(5)">5</button></div>
+    <label>What should improve?<textarea id="feedbackText" rows="4" placeholder="Optional feedback"></textarea></label>
+    <button class="btn primary full" onclick="sendFeedback()">Send feedback</button>
+  </div>
+  <div class="metrics"><div><b>Time to destination</b><span>Measure before → prototype → retest</span></div><div><b>Wrong turns</b><span>Observe navigation behaviour</span></div><div><b>Help requests</b><span>Record when assistance is needed</span></div><div><b>Confidence</b><span>Ask users how clear it felt</span></div></div>
+</section>
+
+<section id="about" class="screen">
+  <div class="sectionTitle"><span class="tag">05 • ABOUT</span><h2>Why AccessPoint?</h2><p>Physical first. Digital second. Clear at the decision point.</p></div>
+  <div class="aboutCard">
+    <h3>Our challenge</h3><p>A student or visitor reaches a decision point but cannot immediately identify the clearest accessible next step.</p>
+    <h3>Our concept</h3><p>A hybrid system: clear physical signage supported by a QR route layer and accessible digital map.</p>
+    <div class="principles"><span>HIGH CONTRAST</span><span>SHORT MESSAGE</span><span>FAMILIAR ICONS</span><span>CONSISTENT TERMS</span><span>TACTILE OPTION</span><span>NO COLOUR-ONLY CUES</span></div>
+    <p class="small">Prototype basis: your Team 7 presentation. Replace demonstration map/route data with verified campus audit data before public deployment.</p>
+  </div>
+</section>
+
+<section id="qr" class="screen">
+  <div class="sectionTitle"><span class="tag">06 • QR ACCESS</span><h2>Scan to open AccessPoint</h2><p>Use the public website address here after free hosting is enabled.</p></div>
+  <div class="qrCard">
+    <div class="qrFake" id="qrBox">QR</div>
+    <b id="qrText">Your public link will appear here</b>
+    <input id="publicUrl" placeholder="Paste your GitHub Pages URL" oninput="makeQR()">
+    <button class="btn primary full" onclick="copyUrl()">Copy link</button>
+    <small>For the final presentation: publish the app → paste the public URL → generate/print the QR code.</small>
+  </div>
+</section>
+
+<section id="emergency" class="screen">
+  <div class="sectionTitle"><span class="tag">07 • SAFETY</span><h2>Need assistance?</h2><p>For the real deployment, connect these actions to verified campus contacts.</p></div>
+  <div class="safetyGrid">
+    <div><span>📞</span><b>Campus help</b><p>Add verified campus security/help-desk number.</p></div>
+    <div><span>🧭</span><b>Share location</b><p>Use your phone's normal location-sharing tools when appropriate.</p></div>
+    <div><span>🚧</span><b>Accessibility team</b><p>Route reports to the responsible campus team.</p></div>
+  </div>
+</section>
+</main>
+
+<nav class="bottomNav" aria-label="Main navigation">
+  <button class="nav active" data-go="home" onclick="go('home')">⌂<small>Home</small></button>
+  <button class="nav" data-go="navigate" onclick="go('navigate')">⌖<small>Navigate</small></button>
+  <button class="nav" data-go="facilities" onclick="go('facilities')">♿<small>Access</small></button>
+  <button class="nav" data-go="barriers" onclick="go('barriers')">🚧<small>Report</small></button>
+  <button class="nav" data-go="about" onclick="go('about')">☰<small>More</small></button>
+</nav>
+
+<div id="sheet" class="overlay hidden" onclick="if(event.target===this)closeSheet()">
+ <div class="sheet"><button class="close" onclick="closeSheet()">×</button><div id="sheetContent"></div></div>
+</div>
+
+<script>
+const screens=[...document.querySelectorAll('.screen')];
+function go(id){
+  screens.forEach(s=>s.classList.toggle('active',s.id===id));
+  document.querySelectorAll('.nav').forEach(n=>n.classList.toggle('active',n.dataset.go===id));
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function toast(t){const x=document.getElementById('toast');x.textContent=t;x.classList.add('show');setTimeout(()=>x.classList.remove('show'),2600)}
+function calculateRoute(){
+ const s=document.getElementById('start').value,d=document.getElementById('destination').value;
+ const prefs=[]; if(document.getElementById('stepfree').checked)prefs.push('step-free'); if(document.getElementById('visual').checked)prefs.push('clear visual cues'); if(document.getElementById('audio').checked)prefs.push('audio-independent');
+ document.getElementById('routeResult').innerHTML=`<b>Recommended route: ${s} → ${d}</b><p>Follow the campus route map and look for the matching destination signs. ${prefs.length?'Optimised for: '+prefs.join(', ')+'. ':''}<b>Demo distance: 120 m</b></p>`;
+ toast('Accessible route prepared');
+}
+function info(title,text,icon){openSheet('info',`<div class="bigIcon">${icon}</div><span class="tag">ACCESSIBILITY FEATURE</span><h2>${title}</h2><p>${text}</p><button class="btn primary full" onclick="closeSheet();go('navigate')">Find a route →</button>`)}
+function openSheet(type,html){
+ const c=document.getElementById('sheetContent');
+ if(type==='help') html='<span class="tag">HELP</span><h2>AccessPoint</h2><p>Use the tabs at the bottom to navigate. The QR code is intended as a bridge to the digital route layer, not a replacement for physical signs.</p><button class="btn primary full" onclick="closeSheet()">Got it</button>';
+ c.innerHTML=html;document.getElementById('sheet').classList.remove('hidden')
+}
+function closeSheet(){document.getElementById('sheet').classList.add('hidden')}
+function submitBarrier(){
+ const loc=document.getElementById('barrierLocation').value.trim(); if(!loc){toast('Please add a location');return}
+ const reports=JSON.parse(localStorage.getItem('access_reports')||'[]');reports.push({location:loc,type:document.getElementById('barrierType').value,details:document.getElementById('barrierDetails').value,urgent:document.getElementById('urgent').checked,at:new Date().toISOString()});localStorage.setItem('access_reports',JSON.stringify(reports));
+ toast('Barrier report saved on this device');document.getElementById('barrierLocation').value='';document.getElementById('barrierDetails').value='';
+}
+function rate(n){document.querySelectorAll('#stars button').forEach((b,i)=>b.classList.toggle('selected',i<n));localStorage.setItem('access_rating',n)}
+function sendFeedback(){const t=document.getElementById('feedbackText').value;localStorage.setItem('access_feedback',t);toast('Thanks for the feedback!')}
+function toggleContrast(){document.body.classList.toggle('contrast');localStorage.setItem('contrast',document.body.classList.contains('contrast'))}
+if(localStorage.getItem('contrast')==='true')document.body.classList.add('contrast');
+function makeQR(){
+ const u=document.getElementById('publicUrl').value.trim(),box=document.getElementById('qrBox'),txt=document.getElementById('qrText');
+ if(!u){box.textContent='QR';txt.textContent='Your public link will appear here';return}
+ // A simple free QR image endpoint for the prototype. Replace with a locally generated QR for offline-only use.
+ box.innerHTML=`<img alt="QR code for AccessPoint" src="https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=${encodeURIComponent(u)}">`;
+ txt.textContent=u;
+}
+function copyUrl(){const u=document.getElementById('publicUrl').value;if(!u){toast('Paste your public URL first');return}navigator.clipboard?.writeText(u);toast('Link copied')}
+</script>
+</body>
+</html>
